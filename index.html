@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Roland, Pessalli & Isidoro | Advocacia Criminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                400: '#E5C578', // Detalhes sutis
+                500: '#C5A059', // Cor primária
+                600: '#9E7E36', // Texto sobre fundo claro
+                700: '#7A6028', // Bordas e focos
+              },
+              navy: {
+                950: '#020617', // Fundo principal (Deepest Navy)
+                900: '#0B1120', // Sessões secundárias
+                800: '#151E32', // Cards/Elementos
+                700: '#1E293B', // Bordas
+              },
+              gray: {
+                50: '#F8FAFC',
+                100: '#F1F5F9',
+                200: '#E2E8F0',
+                300: '#CBD5E1',
+                400: '#94A3B8',
+                500: '#64748B',
+                600: '#475569',
+                900: '#0F172A',
+              }
+            },
+            fontFamily: {
+              sans: ['"Montserrat"', 'sans-serif'],
+            },
+            boxShadow: {
+              'glow': '0 0 20px rgba(197, 160, 89, 0.15)',
+              'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: #020617; /* Navy 950 */
+        color: #F8FAFC;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden; /* Prevent horizontal scroll */
+      }
+      
+      /* Focus outline standard for accessibility */
+      *:focus-visible {
+        outline: 2px solid #C5A059;
+        outline-offset: 2px;
+      }
+
+      /* Force Typebot above everything and ensure mobile visibility */
+      typebot-standard {
+        z-index: 2147483647 !important; /* Maximum Z-Index */
+        position: fixed !important;
+        bottom: 20px !important;
+        right: 20px !important;
+      }
+      
+      .modal-scroll::-webkit-scrollbar {
+        width: 8px;
+      }
+      .modal-scroll::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      .modal-scroll::-webkit-scrollbar-thumb {
+        background: #C5A059;
+        border-radius: 4px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0.3/dist/web.js'
+      
+      window.initTypebot = () => {
+        Typebot.initBubble({
+          apiHost: "https://flow.creativelane.com.br",
+          typebot: "rpiadvcriminal",
+          theme: {
+            button: { 
+              backgroundColor: "#C5A059",
+              // Using a cleaner, high-contrast WhatsApp SVG icon from Iconify
+              customIconSrc: "https://api.iconify.design/ic:baseline-whatsapp.svg?color=%23ffffff&width=32&height=32",
+              size: "large"
+            },
+            chatWindow: { 
+              backgroundColor: "#ffffff",
+              maxHeight: "85%" // Better for mobile keyboards
+            }
+          }
+        });
+      }
+      
+      window.openTypebot = () => {
+        Typebot.open();
+      }
+      
+      // Delay initialization slightly to ensure DOM is ready, though module script handles this well.
+      if (document.readyState === 'complete') {
+        window.initTypebot();
+      } else {
+        window.addEventListener('load', window.initTypebot);
+      }
+    </script>
+  </body>
+</html>
