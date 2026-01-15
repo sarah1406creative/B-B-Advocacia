@@ -42,17 +42,19 @@ const Hero: React.FC = () => {
           </div>
 
           {/* CTA Group */}
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-stretch sm:items-start w-full sm:w-auto">
-            <GoldButton className="px-8 md:px-10 py-4 text-base w-full sm:w-auto shadow-glow">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-stretch sm:items-start w-full sm:w-auto animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+            <GoldButton className="w-full sm:w-auto">
               Agendar Atendimento
             </GoldButton>
             
             <button 
               onClick={() => document.getElementById('team')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group flex items-center justify-center gap-3 px-6 py-4 text-gray-300 hover:text-white transition-colors border border-navy-800 hover:border-gold-500 rounded-lg w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 focus:ring-offset-navy-950"
+              className="group relative flex items-center justify-center gap-3 px-8 py-4 w-full sm:w-auto rounded-lg overflow-hidden transition-all duration-300 border border-white/10 hover:border-gold-500/50 bg-white/5 hover:bg-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 focus:ring-offset-navy-950 hover:-translate-y-0.5"
             >
-              <span className="text-sm font-semibold tracking-wide uppercase">Conhecer Sócios</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-gray-300 group-hover:text-gold-400 transition-colors">
+                Conhecer Sócios
+              </span>
+              <ArrowRight className="w-4 h-4 text-gold-500/70 group-hover:text-gold-400 group-hover:translate-x-1 transition-all duration-300" />
             </button>
           </div>
 

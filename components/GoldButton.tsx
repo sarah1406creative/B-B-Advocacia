@@ -24,10 +24,13 @@ const GoldButton: React.FC<GoldButtonProps> = ({
     }
   };
 
-  const baseStyles = "relative overflow-hidden group py-4 px-8 rounded-lg font-semibold transition-all duration-300 transform active:scale-[0.98] flex items-center justify-center gap-3 uppercase tracking-wide text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 focus:ring-offset-navy-950";
+  const baseStyles = "relative overflow-hidden group py-4 px-8 rounded-lg font-bold tracking-widest uppercase text-xs md:text-sm transition-all duration-300 transform flex items-center justify-center gap-3 focus:outline-none focus:ring-4 focus:ring-gold-500/50 active:scale-[0.98]";
   
-  const solidStyles = "bg-gold-500 hover:bg-gold-400 text-white shadow-lg shadow-gold-500/20 hover:shadow-gold-500/30";
-  const outlineStyles = "border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-white bg-transparent";
+  // Solid: Changed text to navy-950 for WCAG AA compliance (Gold bg + White text fails contrast)
+  const solidStyles = "bg-gold-500 hover:bg-gold-400 text-navy-950 shadow-lg shadow-gold-500/25 hover:shadow-gold-500/50 hover:-translate-y-0.5 border border-transparent";
+  
+  // Outline: Kept for dark backgrounds
+  const outlineStyles = "border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-navy-950 bg-transparent hover:shadow-lg hover:shadow-gold-500/20";
 
   return (
     <button
@@ -42,7 +45,7 @@ const GoldButton: React.FC<GoldButtonProps> = ({
     >
       <span className="relative z-10 flex items-center gap-2">
         {children}
-        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
       </span>
     </button>
   );

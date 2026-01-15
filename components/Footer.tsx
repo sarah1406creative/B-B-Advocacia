@@ -1,24 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 
 const Footer: React.FC = () => {
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
 
+  // Close on Escape key
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowPrivacy(false);
+        setShowTerms(false);
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, []);
+
   const Modal = ({ title, content, onClose }: { title: string, content: React.ReactNode, onClose: () => void }) => (
-    <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-navy-950/90 backdrop-blur-sm animate-fade-in">
+    <div 
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-navy-950/90 backdrop-blur-sm animate-fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
       <div className="bg-white text-navy-900 rounded-xl w-full max-w-2xl max-h-[80vh] flex flex-col relative shadow-2xl">
         <div className="flex justify-between items-center p-6 border-b border-gray-100">
-          <h3 className="text-xl font-bold text-gold-500">{title}</h3>
+          <h3 id="modal-title" className="text-xl font-bold text-gold-700">{title}</h3>
           <button 
             onClick={onClose} 
             className="p-2 hover:bg-gray-100 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-gold-500"
-            aria-label="Fechar modal"
+            aria-label="Fechar janela"
           >
             <X size={20} />
           </button>
         </div>
-        <div className="p-6 overflow-y-auto modal-scroll text-sm text-gray-600 leading-relaxed space-y-4">
+        <div className="p-6 overflow-y-auto modal-scroll text-sm text-gray-700 leading-relaxed space-y-4" tabIndex={0}>
           {content}
         </div>
         <div className="p-4 border-t border-gray-100 bg-gray-50 rounded-b-xl flex justify-end">
@@ -35,7 +52,7 @@ const Footer: React.FC = () => {
 
   return (
     <>
-      <footer className="bg-navy-950 text-gray-400 py-16 border-t border-navy-900">
+      <footer className="bg-navy-950 text-gray-300 py-16 border-t border-navy-900">
         <div className="container mx-auto px-6 flex flex-col items-center gap-8 md:gap-10">
           
           {/* Logo Minimalista */}
@@ -49,16 +66,16 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Links Legais - Large touch targets */}
-          <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-xs uppercase tracking-wide">
+          <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-xs uppercase tracking-wide font-medium">
             <button 
               onClick={() => setShowPrivacy(true)} 
-              className="py-2 hover:text-gold-500 transition-colors focus:outline-none focus:text-gold-500 focus:underline"
+              className="py-3 px-2 hover:text-gold-400 transition-colors focus:outline-none focus:text-gold-400 focus:underline"
             >
               Política de Privacidade
             </button>
             <button 
               onClick={() => setShowTerms(true)} 
-              className="py-2 hover:text-gold-500 transition-colors focus:outline-none focus:text-gold-500 focus:underline"
+              className="py-3 px-2 hover:text-gold-400 transition-colors focus:outline-none focus:text-gold-400 focus:underline"
             >
               Termos de Uso
             </button>
@@ -66,7 +83,7 @@ const Footer: React.FC = () => {
 
           {/* Copyright & Selo */}
           <div className="text-center space-y-4 md:space-y-6">
-            <p className="text-[10px] opacity-60 max-w-xs mx-auto md:max-w-none">
+            <p className="text-[10px] text-gray-400 max-w-xs mx-auto md:max-w-none">
               &copy; {new Date().getFullYear()} Roland, Pessalli & Isidoro. Todos os direitos reservados.
             </p>
             
@@ -77,6 +94,7 @@ const Footer: React.FC = () => {
                 target="_blank" 
                 rel="noreferrer" 
                 className="text-[10px] font-bold text-white hover:text-gold-500 transition-colors focus:outline-none focus:underline"
+                aria-label="Creative Lane Assessoria Digital (abre em nova aba)"
               >
                 CREATIVE LANE
               </a>

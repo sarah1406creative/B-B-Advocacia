@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Roland, Pessalli & Isidoro - Advocacia Criminal Especializada em Porto Alegre e Região. Atendimento 24h, sigilo absoluto e defesa estratégica.">
     <title>Roland, Pessalli & Isidoro | Advocacia Criminal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,16 +15,17 @@
           extend: {
             colors: {
               gold: {
-                400: '#E5C578', // Detalhes sutis
-                500: '#C5A059', // Cor primária
-                600: '#9E7E36', // Texto sobre fundo claro
-                700: '#7A6028', // Bordas e focos
+                400: '#E5C578', 
+                500: '#C5A059', 
+                600: '#9E7E36', 
+                700: '#7A6028', // Darkened for better contrast on white
+                800: '#5C481E', // Extra dark for text
               },
               navy: {
-                950: '#020617', // Fundo principal (Deepest Navy)
-                900: '#0B1120', // Sessões secundárias
-                800: '#151E32', // Cards/Elementos
-                700: '#1E293B', // Bordas
+                950: '#020617', 
+                900: '#0B1120', 
+                800: '#151E32', 
+                700: '#1E293B', 
               },
               gray: {
                 50: '#F8FAFC',
@@ -33,6 +35,7 @@
                 400: '#94A3B8',
                 500: '#64748B',
                 600: '#475569',
+                700: '#334155', // Better text contrast
                 900: '#0F172A',
               }
             },
@@ -54,21 +57,27 @@
         color: #F8FAFC;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        overflow-x: hidden; /* Prevent horizontal scroll */
+        overflow-x: hidden; 
       }
       
-      /* Focus outline standard for accessibility */
+      /* Accessibility: High contrast focus ring visible on both dark and light backgrounds */
       *:focus-visible {
-        outline: 2px solid #C5A059;
+        outline: 3px solid #7A6028; /* Gold 700 */
         outline-offset: 2px;
       }
 
-      /* Force Typebot above everything and ensure mobile visibility */
+      /* Fixed Positioning for Typebot - Critical for Mobile */
       typebot-standard {
-        z-index: 2147483647 !important; /* Maximum Z-Index */
         position: fixed !important;
+        z-index: 999999 !important;
         bottom: 20px !important;
+        bottom: env(safe-area-inset-bottom, 20px) !important; /* iOS Safe Area */
         right: 20px !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: none !important;
+        max-height: none !important;
+        display: block !important;
       }
       
       .modal-scroll::-webkit-scrollbar {
@@ -105,13 +114,14 @@
           theme: {
             button: { 
               backgroundColor: "#C5A059",
-              // Using a cleaner, high-contrast WhatsApp SVG icon from Iconify
-              customIconSrc: "https://api.iconify.design/ic:baseline-whatsapp.svg?color=%23ffffff&width=32&height=32",
+              // Icon updated: Navy Dark color (#020617) for contrast on Gold.
+              // Size reduced to 24px width/height to add margin/padding inside the button.
+              customIconSrc: "https://api.iconify.design/ic:baseline-whatsapp.svg?color=%23020617&width=24&height=24",
               size: "large"
             },
             chatWindow: { 
               backgroundColor: "#ffffff",
-              maxHeight: "85%" // Better for mobile keyboards
+              maxHeight: "85%" 
             }
           }
         });
@@ -121,7 +131,6 @@
         Typebot.open();
       }
       
-      // Delay initialization slightly to ensure DOM is ready, though module script handles this well.
       if (document.readyState === 'complete') {
         window.initTypebot();
       } else {
