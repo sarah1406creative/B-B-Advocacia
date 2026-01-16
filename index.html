@@ -1,96 +1,191 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="description" content="Roland, Pessalli & Isidoro - Advocacia Criminal Especializada em Porto Alegre e Região. Atendimento 24h, sigilo absoluto e defesa estratégica.">
-    <title>Roland, Pessalli & Isidoro | Advocacia Criminal</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              gold: {
-                400: '#E5C578', 
-                500: '#C5A059', 
-                600: '#9E7E36', 
-                700: '#7A6028', // Darkened for better contrast on white
-                800: '#5C481E', // Extra dark for text
-              },
-              navy: {
-                950: '#020617', 
-                900: '#0B1120', 
-                800: '#151E32', 
-                700: '#1E293B', 
-              },
-              gray: {
-                50: '#F8FAFC',
-                100: '#F1F5F9',
-                200: '#E2E8F0',
-                300: '#CBD5E1',
-                400: '#94A3B8',
-                500: '#64748B',
-                600: '#475569',
-                700: '#334155', // Better text contrast
-                900: '#0F172A',
-              }
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description"
+    content="Roland, Pessalli & Isidoro - Advocacia Criminal Especializada em Porto Alegre e Região. Atendimento 24h, sigilo absoluto e defesa estratégica.">
+  <title>Roland, Pessalli & Isidoro | Advocacia Criminal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              400: '#E5C578',
+              500: '#C5A059',
+              600: '#9E7E36',
+              700: '#7A6028', // Darkened for better contrast on white
+              800: '#5C481E', // Extra dark for text
             },
-            fontFamily: {
-              sans: ['"Montserrat"', 'sans-serif'],
+            navy: {
+              950: '#020617',
+              900: '#0B1120',
+              800: '#151E32',
+              700: '#1E293B',
             },
-            boxShadow: {
-              'glow': '0 0 20px rgba(197, 160, 89, 0.15)',
-              'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            gray: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              500: '#64748B',
+              600: '#475569',
+              700: '#334155', // Better text contrast
+              900: '#0F172A',
             }
+          },
+          fontFamily: {
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow': '0 0 20px rgba(197, 160, 89, 0.15)',
+            'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
           }
         }
       }
-    </script>
-    <style>
-      body {
-        font-family: 'Montserrat', sans-serif;
-        background-color: #020617; /* Navy 950 */
-        color: #F8FAFC;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        overflow-x: hidden; 
-      }
-      
-      /* Accessibility: High contrast focus ring visible on both dark and light backgrounds */
-      *:focus-visible {
-        outline: 3px solid #7A6028; /* Gold 700 */
-        outline-offset: 2px;
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #020617;
+      /* Navy 950 */
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Accessibility: High contrast focus ring visible on both dark and light backgrounds */
+    *:focus-visible {
+      outline: 3px solid #7A6028;
+      /* Gold 700 */
+      outline-offset: 2px;
+    }
+
+    /* Fixed Positioning for Typebot - Critical for Mobile */
+    typebot-standard {
+      position: fixed !important;
+      z-index: 999999 !important;
+      bottom: 40px !important;
+      bottom: env(safe-area-inset-bottom, 40px) !important;
+      /* iOS Safe Area */
+      right: 40px !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: none !important;
+      max-height: none !important;
+      display: block !important;
+    }
+
+
+
+    .modal-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .modal-scroll::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 4px;
+    }
+
+    /* Entrance Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
       }
 
-      /* Fixed Positioning for Typebot - Critical for Mobile */
-      typebot-standard {
-        position: fixed !important;
-        z-index: 999999 !important;
-        bottom: 20px !important;
-        bottom: env(safe-area-inset-bottom, 20px) !important; /* iOS Safe Area */
-        right: 20px !important;
-        width: auto !important;
-        height: auto !important;
-        max-width: none !important;
-        max-height: none !important;
-        display: block !important;
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
-      
-      .modal-scroll::-webkit-scrollbar {
-        width: 8px;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
       }
-      .modal-scroll::-webkit-scrollbar-track {
-        background: #f1f1f1;
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
-      .modal-scroll::-webkit-scrollbar-thumb {
-        background: #C5A059;
-        border-radius: 4px;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% center;
       }
-    </style>
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes expand {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 3rem;
+      }
+    }
+
+    .animate-fade-in-down {
+      animation: fadeInDown 0.6s ease-out forwards;
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-shimmer {
+      background-size: 200% auto;
+      animation: shimmer 3s linear infinite;
+    }
+
+    .animate-expand {
+      animation: expand 0.8s ease-out 0.3s forwards;
+      width: 0;
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 6px -1px rgba(197, 160, 89, 0.25);
+      }
+
+      50% {
+        box-shadow: 0 8px 12px -2px rgba(197, 160, 89, 0.4);
+      }
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .animate-shimmer-slow {
+      background-size: 200% auto;
+      animation: shimmer 4s linear infinite;
+    }
+  </style>
   <script type="importmap">
 {
   "imports": {
@@ -101,41 +196,46 @@
   }
 }
 </script>
+  <script>(function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({
+          'gtm.start':
+            new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-K4SKWTJH');</script>
 </head>
-  <body>
-    <div id="root"></div>
-    <script type="module">
-      import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0.3/dist/web.js'
-      
-      window.initTypebot = () => {
-        Typebot.initBubble({
-          apiHost: "https://flow.creativelane.com.br",
-          typebot: "rpiadvcriminal",
-          theme: {
-            button: { 
-              backgroundColor: "#C5A059",
-              // Icon updated: Navy Dark color (#020617) for contrast on Gold.
-              // Size reduced to 24px width/height to add margin/padding inside the button.
-              customIconSrc: "https://api.iconify.design/ic:baseline-whatsapp.svg?color=%23020617&width=24&height=24",
-              size: "large"
-            },
-            chatWindow: { 
-              backgroundColor: "#ffffff",
-              maxHeight: "85%" 
-            }
+
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4SKWTJH" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+  <script type="module">
+    import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0/dist/web.js'
+
+    Typebot.initBubble({
+      typebot: "rpiadvcriminal",
+      apiHost: "https://flow.creativelane.io",
+      theme: {
+        button: {
+          backgroundColor: "#25D366",
+          customIconSrc: "https://api.iconify.design/ic:baseline-whatsapp.svg?color=%23FFFFFF&width=24&height=24",
+        },
+        chatWindow: { backgroundColor: "#F8F8F8" },
+        customCss: `
+          typebot-standard::part(button-icon) {
+            height: 50% !important;
+            width: 50% !important;
           }
-        });
-      }
-      
-      window.openTypebot = () => {
-        Typebot.open();
-      }
-      
-      if (document.readyState === 'complete') {
-        window.initTypebot();
-      } else {
-        window.addEventListener('load', window.initTypebot);
-      }
-    </script>
-  </body>
+        `,
+      },
+    });
+
+    window.openTypebot = () => {
+      Typebot.open();
+    };
+  </script>
+</body>
+
 </html>

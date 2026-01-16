@@ -18,7 +18,7 @@ const Footer: React.FC = () => {
   }, []);
 
   const Modal = ({ title, content, onClose }: { title: string, content: React.ReactNode, onClose: () => void }) => (
-    <div 
+    <div
       className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-navy-950/90 backdrop-blur-sm animate-fade-in"
       role="dialog"
       aria-modal="true"
@@ -27,8 +27,8 @@ const Footer: React.FC = () => {
       <div className="bg-white text-navy-900 rounded-xl w-full max-w-2xl max-h-[80vh] flex flex-col relative shadow-2xl">
         <div className="flex justify-between items-center p-6 border-b border-gray-100">
           <h3 id="modal-title" className="text-xl font-bold text-gold-700">{title}</h3>
-          <button 
-            onClick={onClose} 
+          <button
+            onClick={onClose}
             className="p-2 hover:bg-gray-100 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-gold-500"
             aria-label="Fechar janela"
           >
@@ -39,8 +39,8 @@ const Footer: React.FC = () => {
           {content}
         </div>
         <div className="p-4 border-t border-gray-100 bg-gray-50 rounded-b-xl flex justify-end">
-          <button 
-            onClick={onClose} 
+          <button
+            onClick={onClose}
             className="px-6 py-2 bg-navy-900 text-white text-sm font-semibold rounded hover:bg-navy-800 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-900"
           >
             Fechar
@@ -52,33 +52,38 @@ const Footer: React.FC = () => {
 
   return (
     <>
-      <footer className="bg-navy-950 text-gray-300 py-16 border-t border-navy-900">
-        <div className="container mx-auto px-6 flex flex-col items-center gap-8 md:gap-10">
-          
-          {/* Logo Minimalista */}
+      <footer className="bg-navy-950 text-gray-300 py-12 md:py-14 border-t border-navy-900">
+        <div className="container mx-auto px-6 flex flex-col items-center gap-7 md:gap-9">
+
+          {/* Logo */}
           <div className="text-center group select-none">
-            <h2 className="text-lg font-light tracking-[0.2em] text-white uppercase group-hover:text-gold-100 transition-colors">
-              Roland, Pessalli & Isidoro
-            </h2>
-            <p className="text-gold-500 text-[10px] tracking-widest uppercase font-bold mt-2">
-              Advocacia Criminal
-            </p>
+            <img
+              src="/assets/images/rpi-adv-logo.webp"
+              alt="Roland, Pessalli & Isidoro"
+              className="h-12 md:h-16 mx-auto transition-all duration-300 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+            />
           </div>
 
           {/* Links Legais - Large touch targets */}
           <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-xs uppercase tracking-wide font-medium">
-            <button 
-              onClick={() => setShowPrivacy(true)} 
+            <button
+              onClick={() => setShowPrivacy(true)}
               className="py-3 px-2 hover:text-gold-400 transition-colors focus:outline-none focus:text-gold-400 focus:underline"
             >
               Política de Privacidade
             </button>
-            <button 
-              onClick={() => setShowTerms(true)} 
+            <button
+              onClick={() => setShowTerms(true)}
               className="py-3 px-2 hover:text-gold-400 transition-colors focus:outline-none focus:text-gold-400 focus:underline"
             >
               Termos de Uso
             </button>
+          </div>
+
+          {/* Endereço */}
+          <div className="text-center text-xs text-gray-400 space-y-1">
+            <p className="font-semibold text-gray-300">Endereço:</p>
+            <p>R. Jorge Amado, 844 - Santa Cruz, Gravataí - RS, 94155-030</p>
           </div>
 
           {/* Copyright & Selo */}
@@ -86,13 +91,13 @@ const Footer: React.FC = () => {
             <p className="text-[10px] text-gray-400 max-w-xs mx-auto md:max-w-none">
               &copy; {new Date().getFullYear()} Roland, Pessalli & Isidoro. Todos os direitos reservados.
             </p>
-            
+
             <div className="inline-flex items-center gap-2 bg-navy-900 px-4 py-1.5 rounded-full border border-navy-800 hover:border-gold-500/30 transition-colors">
               <span className="text-[10px] text-gray-400">Assessoria Digital:</span>
-              <a 
-                href="https://creativelane.com.br" 
-                target="_blank" 
-                rel="noreferrer" 
+              <a
+                href="https://creativelane.io"
+                target="_blank"
+                rel="noreferrer"
                 className="text-[10px] font-bold text-white hover:text-gold-500 transition-colors focus:outline-none focus:underline"
                 aria-label="Creative Lane Assessoria Digital (abre em nova aba)"
               >
@@ -104,31 +109,31 @@ const Footer: React.FC = () => {
       </footer>
 
       {showPrivacy && (
-        <Modal 
-          title="Política de Privacidade e LGPD" 
+        <Modal
+          title="Política de Privacidade e LGPD"
           onClose={() => setShowPrivacy(false)}
           content={
             <>
-              <p><strong>1. Introdução</strong><br/>Esta Política de Privacidade descreve como o escritório Roland, Pessalli & Isidoro coleta, usa e protege suas informações pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
-              <p><strong>2. Coleta de Dados</strong><br/>Coletamos apenas dados essenciais fornecidos voluntariamente através de nossos canais de atendimento (Typebot, WhatsApp, E-mail) para fins de consultoria jurídica inicial.</p>
-              <p><strong>3. Uso das Informações</strong><br/>As informações são utilizadas estritamente para: contato profissional, análise preliminar do caso jurídico e agendamento de consultas. Garantimos o sigilo absoluto advogado-cliente.</p>
-              <p><strong>4. Compartilhamento</strong><br/>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing. Seus dados podem ser compartilhados apenas com órgãos judiciais quando estritamente necessário para a defesa dos seus interesses, mediante contrato.</p>
-              <p><strong>5. Seus Direitos</strong><br/>Você tem o direito de solicitar o acesso, correção ou exclusão de seus dados pessoais a qualquer momento através de nossos canais de contato oficiais.</p>
+              <p><strong>1. Introdução</strong><br />Esta Política de Privacidade descreve como o escritório Roland, Pessalli & Isidoro coleta, usa e protege suas informações pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
+              <p><strong>2. Coleta de Dados</strong><br />Coletamos apenas dados essenciais fornecidos voluntariamente através de nossos canais de atendimento (Typebot, WhatsApp, E-mail) para fins de consultoria jurídica inicial.</p>
+              <p><strong>3. Uso das Informações</strong><br />As informações são utilizadas estritamente para: contato profissional, análise preliminar do caso jurídico e agendamento de consultas. Garantimos o sigilo absoluto advogado-cliente.</p>
+              <p><strong>4. Compartilhamento</strong><br />Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing. Seus dados podem ser compartilhados apenas com órgãos judiciais quando estritamente necessário para a defesa dos seus interesses, mediante contrato.</p>
+              <p><strong>5. Seus Direitos</strong><br />Você tem o direito de solicitar o acesso, correção ou exclusão de seus dados pessoais a qualquer momento através de nossos canais de contato oficiais.</p>
             </>
           }
         />
       )}
 
       {showTerms && (
-        <Modal 
-          title="Termos de Uso" 
+        <Modal
+          title="Termos de Uso"
           onClose={() => setShowTerms(false)}
           content={
             <>
-              <p><strong>1. Aceitação</strong><br/>Ao acessar este site, você concorda com estes Termos de Uso. O conteúdo aqui disponibilizado tem caráter meramente informativo e não substitui uma consulta jurídica formal.</p>
-              <p><strong>2. Propriedade Intelectual</strong><br/>Todo o conteúdo (textos, design, logotipos) é propriedade de Roland, Pessalli & Isidoro Advocacia Criminal. É proibida a reprodução sem autorização prévia.</p>
-              <p><strong>3. Limitação de Responsabilidade</strong><br/>O escritório não se responsabiliza por decisões tomadas com base apenas nas informações genéricas deste site. Cada caso jurídico possui suas particularidades.</p>
-              <p><strong>4. Alterações</strong><br/>Reservamo-nos o direito de alterar estes termos a qualquer momento, sem aviso prévio.</p>
+              <p><strong>1. Aceitação</strong><br />Ao acessar este site, você concorda com estes Termos de Uso. O conteúdo aqui disponibilizado tem caráter meramente informativo e não substitui uma consulta jurídica formal.</p>
+              <p><strong>2. Propriedade Intelectual</strong><br />Todo o conteúdo (textos, design, logotipos) é propriedade de Roland, Pessalli & Isidoro Advocacia Criminal. É proibida a reprodução sem autorização prévia.</p>
+              <p><strong>3. Limitação de Responsabilidade</strong><br />O escritório não se responsabiliza por decisões tomadas com base apenas nas informações genéricas deste site. Cada caso jurídico possui suas particularidades.</p>
+              <p><strong>4. Alterações</strong><br />Reservamo-nos o direito de alterar estes termos a qualquer momento, sem aviso prévio.</p>
             </>
           }
         />

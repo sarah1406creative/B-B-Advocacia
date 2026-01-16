@@ -24,13 +24,13 @@ const FAQSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-white text-navy-950 border-t border-gray-100" aria-labelledby="faq-title">
+    <section className="py-14 md:py-20 bg-white text-navy-950 border-t border-gray-100" aria-labelledby="faq-title">
       <div className="container mx-auto px-6 md:px-12 max-w-4xl">
-        <div className="text-center mb-12 md:mb-16">
-            <span className="text-gold-700 font-bold tracking-widest uppercase text-xs mb-3 block">Suporte</span>
-            <h2 id="faq-title" className="text-3xl md:text-5xl font-bold tracking-tight text-navy-950">
+        <div className="text-center mb-10 md:mb-14">
+          <span className="text-gold-700 font-bold tracking-widest uppercase text-xs mb-3 block">Suporte</span>
+          <h2 id="faq-title" className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-navy-950">
             Dúvidas Frequentes
-            </h2>
+          </h2>
         </div>
 
         <div className="space-y-4">
@@ -52,14 +52,13 @@ const FAQSection: React.FC = () => {
                   <ChevronDown className="w-5 h-5 text-gray-500 flex-shrink-0" aria-hidden="true" />
                 )}
               </button>
-              
-              <div 
+
+              <div
                 id={`faq-content-${index}`}
                 role="region"
                 aria-labelledby={`faq-btn-${index}`}
-                className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  openIndex === index ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'
-                }`}
+                className={`overflow-hidden transition-all duration-300 ease-in-out ${openIndex === index ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'
+                  }`}
               >
                 <div className="p-6 pt-0 text-gray-700 text-sm leading-relaxed border-t border-gray-200 mt-2">
                   {faq.answer}

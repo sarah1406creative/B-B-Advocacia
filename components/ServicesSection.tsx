@@ -14,15 +14,15 @@ const ServicesSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 md:py-28 bg-white text-navy-950" aria-label="Áreas de Atuação">
+    <section className="py-14 md:py-20 bg-white text-navy-950" aria-label="Áreas de Atuação">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-12 md:mb-16 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-10 md:mb-14 gap-6">
           <div className="max-w-2xl">
             <span className="text-gold-700 font-bold tracking-widest uppercase text-xs mb-3 block">Expertise</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-navy-950 tracking-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy-950 tracking-tight">
               Áreas de Atuação
             </h2>
-            <div className="w-20 h-1 bg-gold-500 mt-6"></div>
+            <div className="w-20 h-1 bg-gold-500 mt-5"></div>
           </div>
           <p className="text-gray-700 font-light text-base md:text-lg max-w-md text-left">
             Cobrimos todas as esferas do Direito Penal com rigor técnico, estratégia processual e discrição absoluta.
@@ -31,9 +31,9 @@ const ServicesSection: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {areas.map((area, index) => (
-            <div 
-              key={index} 
-              className="group relative p-6 md:p-8 bg-white border border-gray-200 rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-navy-900/5 hover:-translate-y-2 hover:border-gold-500/30 overflow-hidden"
+            <div
+              key={index}
+              className="group relative p-5 md:p-7 bg-white border border-gray-200 rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-navy-900/5 hover:-translate-y-2 hover:border-gold-500/30 overflow-hidden"
               tabIndex={0}
               role="article"
             >
@@ -44,11 +44,11 @@ const ServicesSection: React.FC = () => {
               <div className="w-12 h-12 md:w-14 md:h-14 bg-navy-50 text-navy-900 rounded-lg flex items-center justify-center mb-4 md:mb-6 group-hover:bg-navy-950 group-hover:text-gold-500 transition-colors duration-300">
                 {React.cloneElement(area.icon as React.ReactElement, { size: 24, strokeWidth: 1.5, "aria-hidden": "true" })}
               </div>
-              
+
               <h3 className="text-lg font-bold text-navy-950 mb-3 group-hover:text-gold-700 transition-colors">
                 {area.title}
               </h3>
-              
+
               <p className="text-sm text-gray-700 leading-relaxed group-hover:text-gray-900">
                 {area.desc}
               </p>

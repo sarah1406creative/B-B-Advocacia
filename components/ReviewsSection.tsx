@@ -4,72 +4,89 @@ import { Star } from 'lucide-react';
 const ReviewsSection: React.FC = () => {
   const reviews = [
     {
-      name: "Carlos Eduardo",
-      time: "há 2 meses",
-      text: "Excelente atendimento! O Dr. Germano foi muito atencioso e resolveu meu problema com agilidade e competência. Recomendo fortemente.",
-      initial: "C"
+      name: "Jessica Vargas",
+      time: "2 meses atrás",
+      text: "Sobre o trabalho do Alessandro advogado competente, está sempre a disposição, paciência para explicar os processos, é advogado que não enrrola os clientes são verdadeiros e fala a verdade para os clientes deixando os clientes é confortável com os processos. São muito bons em sua profissão.",
+      initial: "J"
     },
     {
-      name: "Fernanda Souza",
-      time: "há 5 meses",
-      text: "Profissionais de extrema confiança. Me senti segura durante todo o processo. A clareza nas explicações fez toda a diferença.",
-      initial: "F"
+      name: "Karolyna Konzen",
+      time: "Avaliação no Google",
+      text: "Ambiente de trabalho excelente, ótimo atendimento, extremamente profissional, com um grau de conhecimento alto. Atendimento personalizado e disponível sempre que preciso. Recomendo muito.",
+      initial: "K"
     },
     {
-      name: "Roberto Almeida",
-      time: "há 1 ano",
-      text: "A advocacia superou minhas expectativas. Têm uma visão estratégica que ajudou muito. Equipe séria e dedicada.",
-      initial: "R"
+      name: "Lucas Graciolli",
+      time: "Avaliação no Google",
+      text: "Excelentes profissionais e altamente capacitados para atender da melhor forma seus clientes. Referência em Advocacia Criminal na Região de Porto Alegre e região metropolitana.",
+      initial: "L"
+    },
+    {
+      name: "Priscilla Lima",
+      time: "Avaliação no Google",
+      text: "Atendimento diferenciado. Equipe extremamente comprometida e responsável. Trabalho de qualidade. Recomendo com prazer.",
+      initial: "P"
+    },
+    {
+      name: "Elias Paulino da Silva",
+      time: "Local Guide",
+      text: "Atendimento super profissional e humanizado. Recomendo.",
+      initial: "E"
+    },
+    {
+      name: "Daniel Rochadel",
+      time: "Local Guide",
+      text: "Investimento que vale cada centavo. Excelentes profissionais.",
+      initial: "D"
     }
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-navy-950 text-white border-t border-navy-900" aria-label="Depoimentos de Clientes">
+    <section className="py-14 md:py-20 bg-navy-950 text-white border-t border-navy-900" aria-label="Depoimentos de Clientes">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center gap-2 bg-navy-900 border border-navy-800 rounded-full px-4 py-1 mb-4 shadow-sm">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google Logo" className="w-4 h-4" />
-                <span className="text-xs font-bold tracking-widest uppercase text-gray-200">Google Reviews</span>
+        <div className="text-center mb-10 md:mb-12">
+          <div className="flex justify-center mb-6">
+            <div className="p-3 bg-white/5 rounded-full border border-white/10 shadow-glow animate-fade-in">
+              <svg viewBox="0 0 24 24" className="w-6 h-6 text-white" fill="currentColor">
+                <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .533 5.333.533 12S5.867 24 12.48 24c3.44 0 6.013-1.147 7.96-3.24 2.053-2.053 2.627-5.333 2.627-8.24 0-.827-.08-1.48-.253-1.6h-10.334z" />
+              </svg>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-2">O que dizem nossos clientes</h2>
-            <div className="flex justify-center items-center gap-2 mt-4 text-gold-500" aria-label="Avaliação geral 5.0 de 5 estrelas">
-                <span className="text-3xl font-bold text-white">5.0</span>
-                <div className="flex gap-0.5" aria-hidden="true">
-                    {[1,2,3,4,5].map(i => <Star key={i} size={18} fill="currentColor" className="text-gold-500" />)}
-                </div>
-                <span className="text-sm text-gray-300 ml-2">na avaliação geral</span>
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold mb-3">O que dizem nossos clientes</h2>
+          <div className="flex justify-center items-center gap-2 mt-4 text-gold-500" aria-label="Avaliação geral 5.0 de 5 estrelas">
+            <span className="text-3xl font-bold text-white">5.0</span>
+            <div className="flex gap-0.5" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map(i => <Star key={i} size={18} fill="currentColor" className="text-gold-500" />)}
             </div>
+            <span className="text-sm text-gray-300 ml-2">baseado em 98 avaliações</span>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 md:gap-8">
           {reviews.map((review, index) => (
-            <div key={index} className="bg-white text-navy-950 p-6 md:p-8 rounded-lg shadow-xl relative transform transition-transform hover:-translate-y-1">
-                <div className="absolute top-6 right-6 text-gray-200" aria-hidden="true">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="" className="w-6 h-6 opacity-20 filter grayscale" />
+            <div key={index} className="bg-white text-navy-950 p-5 md:p-7 rounded-lg shadow-xl relative transform transition-transform hover:-translate-y-1">
+              <div className="absolute top-6 right-6 text-gray-200" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-6 h-6 opacity-20" fill="currentColor">
+                  <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .533 5.333.533 12S5.867 24 12.48 24c3.44 0 6.013-1.147 7.96-3.24 2.053-2.053 2.627-5.333 2.627-8.24 0-.827-.08-1.48-.253-1.6h-10.334z" />
+                </svg>
+              </div>
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 bg-navy-900 text-gold-500 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gold-500/20">
+                  {review.initial}
                 </div>
-                <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-navy-900 text-gold-500 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gold-500/20">
-                        {review.initial}
-                    </div>
-                    <div>
-                        <h4 className="font-bold text-base text-navy-900">{review.name}</h4>
-                        <span className="text-xs text-gray-600 font-medium uppercase">{review.time}</span>
-                    </div>
+                <div>
+                  <h4 className="font-bold text-base text-navy-900">{review.name}</h4>
+                  <span className="text-xs text-gray-600 font-medium uppercase">{review.time}</span>
                 </div>
-                <div className="flex text-gold-500 mb-4 gap-0.5" aria-label="5 de 5 estrelas">
-                     {[1,2,3,4,5].map(i => <Star key={i} size={14} fill="currentColor" aria-hidden="true" />)}
-                </div>
-                <p className="text-sm text-gray-700 italic leading-relaxed">
-                    "{review.text}"
-                </p>
+              </div>
+              <div className="flex text-gold-500 mb-4 gap-0.5" aria-label="5 de 5 estrelas">
+                {[1, 2, 3, 4, 5].map(i => <Star key={i} size={14} fill="currentColor" aria-hidden="true" />)}
+              </div>
+              <p className="text-sm text-gray-700 italic leading-relaxed">
+                "{review.text}"
+              </p>
             </div>
           ))}
-        </div>
-        
-        <div className="mt-12 text-center">
-            <button className="text-gold-500 text-xs md:text-sm font-bold tracking-widest uppercase border-b border-gold-500/30 hover:border-gold-500 pb-1 transition-all hover:text-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-500 rounded">
-                Ver todas as avaliações no Google
-            </button>
         </div>
       </div>
     </section>
